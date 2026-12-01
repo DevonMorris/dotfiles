@@ -19,11 +19,13 @@ M.on_attach = function(_, bufnr)
     buf_set_keymap(bufnr, "n", "K", "<Cmd>lua vim.lsp.buf.hover()<CR>", opts)
     buf_set_keymap(bufnr, "n", "<leader>l", "<Cmd>lua vim.diagnostic.open_float()<CR>", opts)
     buf_set_keymap(bufnr, "n", "]e",
-        "<Cmd>lua vim.diagnostic.goto_next({float=false, severity = vim.diagnostic.severity.ERROR})<CR>", opts)
+        "<Cmd>lua vim.diagnostic.jump({count=1, severity = vim.diagnostic.severity.ERROR})<CR>", opts)
     buf_set_keymap(bufnr, "n", "[e",
-        "<Cmd>lua vim.diagnostic.goto_prev({float=false, severity = vim.diagnostic.severity.ERROR})<CR>", opts)
-    buf_set_keymap(bufnr, "n", "]d", "<Cmd>lua vim.diagnostic.goto_next({float=false})<CR>", opts)
-    buf_set_keymap(bufnr, "n", "[d", "<Cmd>lua vim.diagnostic.goto_prev({float=false})<CR>", opts)
+        "<Cmd>lua vim.diagnostic.jump({count=-1, severity = vim.diagnostic.severity.ERROR})<CR>", opts)
+    buf_set_keymap(bufnr, "n", "]d",
+        "<Cmd>lua vim.diagnostic.jump({count=1, severity = vim.diagnostic.severity.WARNING})<CR>", opts)
+    buf_set_keymap(bufnr, "n", "[d",
+        "<Cmd>lua vim.diagnostic.jump({count=-1, severity = vim.diagnostic.severity.WARNING})<CR>", opts)
     buf_set_keymap(bufnr, "n", "<leader>rn", "<Cmd>lua vim.lsp.buf.rename()<CR>", opts)
     buf_set_keymap(bufnr, "n", "<leader>ci", "<Cmd>lua vim.lsp.buf.incoming_calls()<CR>", opts)
     buf_set_keymap(bufnr, "n", "<leader>co", "<Cmd>lua vim.lsp.buf.outgoing_calls()<CR>", opts)

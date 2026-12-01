@@ -37,7 +37,7 @@ vim.o.pumblend = 0
 vim.o.winblend = 0
 vim.o.pumheight = 10
 vim.o.wrap = false
-vim.o.colorcolumn = "81"
+vim.o.colorcolumn = "121"
 vim.o.cursorline = true
 vim.o.termguicolors = true
 
